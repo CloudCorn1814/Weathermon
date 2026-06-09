@@ -47,7 +47,9 @@ func main() {
 			continue
 		}
 
-		msg := tgbotapi.NewMessage(update.Message.Chat.ID, wth)
+		formatResponse := fetch.WrapResponse(wth)
+
+		msg := tgbotapi.NewMessage(update.Message.Chat.ID, formatResponse)
 
 		bot.Send(msg)
 	}
