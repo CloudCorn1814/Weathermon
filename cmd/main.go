@@ -8,6 +8,7 @@ import (
 	"github.com/joho/godotenv"
 
 	"Weathermon/internal/fetch"
+	"Weathermon/internal/formatter"
 )
 
 func main() {
@@ -47,7 +48,7 @@ func main() {
 			continue
 		}
 
-		formatResponse := fetch.WrapResponse(wth)
+		formatResponse := formatter.WrapResponse(wth)
 
 		msg := tgbotapi.NewMessage(update.Message.Chat.ID, formatResponse)
 
